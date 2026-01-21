@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Real-time CI/CD build monitoring dashboard for GitHub and GitLab pipelines">
+  <title>Automated CI/CD Pipeline Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="background-gradient"></div>
+
+  <div class="container">
+    <header>
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <h1>Automated CI/CD Pipeline Monitor</h1>
+      </div>
+      <p class="tagline">Real-time build monitoring & analytics</p>
+      <div class="header-actions">
+        <button id="refresh-btn" class="btn btn-secondary">
+          <span class="btn-icon">🔄</span> Refresh
+        </button>
+        <span class="last-updated" id="last-updated">Last updated: --</span>
+      </div>
+    </header>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card glass" id="total-builds">
+        <div class="stat-icon">📊</div>
+        <div class="stat-content">
+          <h3>Total Builds (7d)</h3>
+          <span class="number">-</span>
+          <span class="stat-trend" id="total-trend"></span>
+        </div>
+      </div>
+      <div class="stat-card glass success" id="success-rate">
+        <div class="stat-icon">✅</div>
+        <div class="stat-content">
+          <h3>Success Rate</h3>
+          <span class="number">-</span>
+          <div class="progress-bar">
+            <div class="progress-fill success-fill" id="success-progress"></div>
+          </div>
+        </div>
+      </div>
+      <div class="stat-card glass danger" id="failure-count">
+        <div class="stat-icon">❌</div>
+        <div class="stat-content">
+          <h3>Failures (7d)</h3>
+          <span class="number">-</span>
+          <span class="stat-subtitle" id="failure-rate"></span>
+        </div>
+      </div>
+      <div class="stat-card glass" id="avg-duration">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-content">
+          <h3>Avg Duration</h3>
+          <span class="number">-</span>
+          <span class="stat-subtitle">per build</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repository Selector -->
+    <div class="section glass">
+      <div class="section-header">
+        <h2>🏷️ Repositories</h2>
+        <span class="badge" id="repo-count">0 repos</span>
+      </div>
+      <div class="select-wrapper">
+        <select id="repo-select" aria-label="Select a repository">
+          <option value="">Select a repository to view builds</option>
+        </select>
+        <span class="select-arrow">▼</span>
+      </div>
+    </div>
+
+    <!-- Repository Analytics (shown when repo is selected) -->
+    <div class="section glass hidden" id="repo-analytics-section">
+      <div class="section-header">
+        <h2 id="repo-analytics-title">📈 Analytics</h2>
+      </div>
+      <div class="repo-stats-grid">
+        <div class="mini-stat">
+          <span class="mini-stat-value" id="repo-success-rate">-</span>
+          <span class="mini-stat-label">Success Rate</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-value" id="repo-total-builds">-</span>
+          <span class="mini-stat-label">Total Builds</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-value" id="repo-avg-duration">-</span>
+          <span class="mini-stat-label">Avg Duration</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-value trend" id="repo-trend">-</span>
+          <span class="mini-stat-label">Trend</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Builds Table -->
+    <div class="section glass">
+      <div class="section-header">
+        <h2>🔨 Recent Builds</h2>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="success">Success</button>
+          <button class="filter-btn" data-filter="failure">Failed</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table id="builds-table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Repository</th>
+              <th>Branch</th>
+              <th>Author</th>
+              <th>Commit</th>
+              <th>Duration</th>
+              <th>Time</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="builds-tbody">
+            <tr class="empty-state">
+              <td colspan="8">
+                <div class="empty-content">
+                  <span class="empty-icon">📭</span>
+                  <p>Select a repository to view builds</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Build Trend Chart (Placeholder) -->
+    <div class="section glass">
+      <div class="section-header">
+        <h2>📉 Build Trend (Last 7 Days)</h2>
+      </div>
+      <div class="chart-container" id="chart-container">
+        <div class="chart-placeholder">
+          <span>📊</span>
+          <p>Build trend visualization</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Made with ⚡ by CI/CD Monitor • Powered by AWS Serverless</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "cicd-monitor",
+  "version": "1.0.0",
+  "description": "Serverless CI/CD monitoring system for GitHub/GitLab with Slack notifications",
+  "type": "module",
+  "scripts": {
+    "dev": "sst dev",
+    "deploy": "sst deploy",
+    "remove": "sst remove"
+  },
+  "keywords": [
+    "cicd",
+    "monitoring",
+    "github",
+    "gitlab",
+    "slack",
+    "serverless",
+    "aws",
+    "lambda"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.400.0",
+    "@aws-sdk/lib-dynamodb": "^3.400.0"
+  },
+  "devDependencies": {
+    "sst": "^3.0.0"
+  }
+}
